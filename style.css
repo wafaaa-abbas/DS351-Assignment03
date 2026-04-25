@@ -1,0 +1,440 @@
+*{
+box-sizing:border-box;
+font-family:"Inter","Segoe UI",sans-serif;
+}
+
+body{
+margin:0;
+background:#F1F5F9;
+color:#1D3557;
+}
+
+/* ---------------- HEADER ---------------- */
+
+header{
+background:linear-gradient(135deg,#1D3557,#457B9D);
+color:white;
+padding:42px 24px;
+text-align:center;
+border-bottom-left-radius:28px;
+border-bottom-right-radius:28px;
+box-shadow:0 14px 30px rgba(29,53,87,.25);
+}
+
+header h1{
+margin:0;
+font-size:38px;
+font-weight:800;
+}
+
+header p{
+margin-top:12px;
+color:#d9ecf5;
+font-size:16px;
+}
+
+/* ---------------- FILTERS ---------------- */
+
+.filters{
+width:calc(100% - 44px);
+margin:-22px auto 0;
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+align-items:end;
+padding:18px 22px;
+background:white;
+border-radius:20px;
+box-shadow:0 12px 28px rgba(29,53,87,.08);
+}
+
+.filters div{
+display:flex;
+flex-direction:column;
+}
+
+label{
+font-weight:700;
+font-size:13px;
+margin-bottom:6px;
+}
+
+select{
+padding:10px 14px;
+border:1px solid #cbd5e1;
+border-radius:12px;
+background:white;
+cursor:pointer;
+transition:.2s;
+}
+
+select:hover{
+border-color:#457B9D;
+transform:translateY(-1px);
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:999px;
+background:linear-gradient(
+135deg,
+#ffffff,
+#edf4f7
+);
+color:#1D3557;
+font-weight:700;
+cursor:pointer;
+transition:.25s;
+box-shadow:
+0 3px 8px rgba(29,53,87,.08),
+inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+button:hover{
+transform:translateY(-2px);
+background:linear-gradient(
+135deg,
+#457B9D,
+#1D3557
+);
+color:white;
+box-shadow:
+0 10px 20px rgba(29,53,87,.25);
+}
+
+button:active{
+transform:translateY(1px);
+}
+
+button.active{
+background:linear-gradient(
+135deg,
+#1D3557,
+#457B9D
+);
+color:white;
+}
+
+/* -------- GROUP BUTTONS + SORT BUTTONS ------- */
+
+.buttons{
+display:flex;
+align-items:center;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.buttons button{
+padding:9px 14px;
+font-size:12px;
+background:linear-gradient(
+135deg,
+#edf4f7,
+#ffffff
+);
+border:1px solid #d6e1e8;
+}
+
+.buttons button:hover{
+background:linear-gradient(
+135deg,
+#2A9D8F,
+#457B9D
+);
+}
+
+/* sort buttons separated */
+#sortSales,
+#sortProfit{
+background:linear-gradient(
+135deg,
+#1D3557,
+#457B9D
+);
+color:white;
+}
+
+#sortSales:hover,
+#sortProfit:hover{
+background:linear-gradient(
+135deg,
+#E9C46A,
+#d6b557
+);
+color:#1D3557;
+}
+
+#sortSales{
+margin-left:22px;
+position:relative;
+}
+
+#sortSales::before{
+content:"";
+position:absolute;
+left:-15px;
+top:8px;
+height:20px;
+width:1px;
+background:#cbd5e1;
+}
+
+/* reset button */
+
+#resetBtn{
+background:linear-gradient(
+135deg,
+#E9C46A,
+#f4d98b
+);
+}
+
+#resetBtn:hover{
+background:linear-gradient(
+135deg,
+#E76F51,
+#d95c3e
+);
+color:white;
+}
+
+/* ---------------- KPI CARDS ---------------- */
+
+.kpi-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:22px;
+padding:28px 22px 12px;
+}
+
+.kpi-card{
+background:white;
+border-radius:22px;
+padding:24px;
+text-align:center;
+box-shadow:0 10px 25px rgba(29,53,87,.08);
+position:relative;
+transition:.25s;
+}
+
+.kpi-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:5px;
+background:linear-gradient(
+90deg,
+#1D3557,
+#457B9D,
+#2A9D8F
+);
+}
+
+.kpi-card:hover{
+transform:translateY(-4px);
+}
+
+.kpi-card h3{
+margin:0;
+color:#6b7a90;
+font-size:14px;
+text-transform:uppercase;
+}
+
+.kpi-card p{
+margin-top:14px;
+font-size:30px;
+font-weight:800;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+
+.dashboard{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:24px;
+padding:22px;
+}
+
+.chart-card{
+background:white;
+border-radius:24px;
+padding:20px;
+box-shadow:0 12px 30px rgba(29,53,87,.08);
+transition:.25s;
+}
+
+.chart-card:hover{
+transform:translateY(-4px);
+}
+
+.chart-card h2{
+margin-top:0;
+font-size:21px;
+margin-bottom:12px;
+}
+
+.chart-header{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/* ---------------- SVG ---------------- */
+
+svg{
+width:100%;
+height:390px;
+}
+
+/* ---------------- LEGEND ---------------- */
+
+.legend{
+background:#edf4f7;
+padding:8px 12px;
+border-radius:999px;
+font-size:13px;
+width:fit-content;
+margin-bottom:8px;
+}
+
+.dot{
+display:inline-block;
+width:11px;
+height:11px;
+border-radius:50%;
+margin-left:10px;
+margin-right:4px;
+}
+
+.furniture{
+background:#1D3557;
+}
+
+.office{
+background:#457B9D;
+}
+
+.technology{
+background:#2A9D8F;
+}
+
+/* ---------------- TOOLTIP ---------------- */
+
+#tooltip{
+position:absolute;
+display:none;
+background:#1D3557;
+color:white;
+padding:12px 14px;
+border-radius:14px;
+font-size:13px;
+line-height:1.55;
+box-shadow:0 12px 24px rgba(0,0,0,.25);
+pointer-events:none;
+z-index:100;
+}
+
+/* ---------------- AXES ---------------- */
+
+.axis text{
+fill:#5c6b80;
+font-size:12px;
+}
+
+.axis path,
+.axis line{
+stroke:#c8d4df;
+}
+
+/* ---------------- CHART ELEMENTS ---------------- */
+
+.bar{
+rx:8px;
+cursor:pointer;
+}
+
+.bar:hover,
+.state:hover,
+.treemap-node:hover{
+opacity:.8;
+}
+
+.circle{
+opacity:.72;
+}
+
+.circle:hover{
+stroke:#1D3557;
+stroke-width:2;
+}
+
+/* ---------------- INSIGHTS ---------------- */
+
+.insight-card{
+background:linear-gradient(
+135deg,
+#ffffff,
+#edf7f6
+);
+}
+
+#insightText{
+font-size:17px;
+line-height:1.7;
+}
+
+#insightText p{
+background:#f8fbfc;
+padding:14px 16px;
+border-radius:16px;
+border-left:5px solid #457B9D;
+}
+
+#insightText b{
+color:#2A9D8F;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+text-align:center;
+padding:24px;
+color:#64748b;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media(max-width:950px){
+
+.kpi-container{
+grid-template-columns:1fr 1fr;
+}
+
+.dashboard{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.filters{
+width:calc(100% - 24px);
+}
+
+.kpi-container{
+grid-template-columns:1fr;
+}
+
+header h1{
+font-size:28px;
+}
+
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superstore Analytics Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Interactive Superstore Profit & Sales Dashboard</h1>
+    <p>
+      Explore how discount, region, category, and time influence sales and profitability.
+    </p>
+  </header>
+
+  <section class="filters">
+    <div>
+      <label>Year</label>
+      <select id="yearFilter">
+        <option value="All">All</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Segment</label>
+      <select id="segmentFilter">
+        <option value="All">All</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Category</label>
+      <select id="categoryFilter">
+        <option value="All">All</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Region</label>
+      <select id="regionFilter">
+        <option value="All">All</option>
+      </select>
+    </div>
+
+    <button id="resetBtn">Reset Filters</button>
+  </section>
+
+  <section class="kpi-container">
+    <div class="kpi-card">
+      <h3>Total Sales</h3>
+      <p id="totalSales">$0</p>
+    </div>
+
+    <div class="kpi-card">
+      <h3>Total Profit</h3>
+      <p id="totalProfit">$0</p>
+    </div>
+
+    <div class="kpi-card">
+      <h3>Total Orders</h3>
+      <p id="totalOrders">0</p>
+    </div>
+
+    <div class="kpi-card">
+      <h3>Average Discount</h3>
+      <p id="avgDiscount">0%</p>
+    </div>
+  </section>
+
+  <main class="dashboard">
+    <section class="chart-card">
+      <div class="chart-header">
+        <h2>Profit by Group</h2>
+        <div class="buttons">
+          <button id="groupRegion">Region</button>
+          <button id="groupCategory">Category</button>
+          <button id="groupSubCategory">Sub-Category</button>
+          <button id="sortSales">Sort Sales</button>
+          <button id="sortProfit">Sort Profit</button>
+        </div>
+      </div>
+      <svg id="barChart"></svg>
+    </section>
+
+    <section class="chart-card">
+      <h2>Discount vs Profit</h2>
+      <div class="legend">
+        <span class="dot furniture"></span> Furniture
+        <span class="dot office"></span> Office Supplies
+        <span class="dot technology"></span> Technology
+      </div>
+      <svg id="scatterPlot"></svg>
+    </section>
+
+    <section class="chart-card">
+      <h2>Sales by State</h2>
+      <svg id="mapChart"></svg>
+    </section>
+
+    <section class="chart-card">
+      <h2>Sales by Category and Sub-Category</h2>
+      <svg id="treemap"></svg>
+    </section>
+
+    <section class="chart-card">
+      <h2>Monthly Sales Trend</h2>
+      <svg id="lineChart"></svg>
+    </section>
+
+    <section class="chart-card insight-card">
+      <h2>Key Insights</h2>
+      <div id="insightText">
+        Apply filters or select a chart element to see how sales, profit, and discount patterns change.
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <footer>
+    <p>Dataset: Superstore sales data with 9,994 rows.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
